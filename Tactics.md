@@ -1,1 +1,4 @@
-TBD
+- `boom.` does nothing but patching the environment and sending to the backend. It is mainly used for debugging.
+- `boom cbv "<ocaml regex>." is a enhanced version of cbv where the identifiers are specified by a regex.
+- `boom autorewrite with <hintdb> [, <hintdb>, ...].`
+- `boom autorewrite with <hintdb> [, <hintdb>, ...] in *.`
