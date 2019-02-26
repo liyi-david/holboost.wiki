@@ -2,6 +2,9 @@ This page contains a list of documents.
 
 ## For Users
 
+- [Index Of `Boom` Vernac Commands](#)
+- [Index Of `boom` Tactics](#)
+
 ## For Developers
 
 - [Workflow](#)
