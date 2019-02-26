@@ -1,3 +1,8 @@
+If you cannot see this figure clearly and elegantly plz either:
+
+- but or apply for a new (and large, high-resolution) monitor
+- Press `<Ctrl>+<->` to zoom the page
+
 ```
                   ┌----------------┐                                          -----------
                   | Mut-Inductives |                                               ^
