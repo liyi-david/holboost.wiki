@@ -10,7 +10,6 @@ On this page you will find:
 For more documents please refer to [documents](Documents).
 
 # what is holboost
-
 TBD.
 
 # installation
