@@ -4,14 +4,26 @@ If you cannot see this figure clearly and elegantly plz either:
 - Press `<Ctrl>+<->` to zoom the page
 
 ```
-                  ┌----------------┐                                          -----------
-                  | Mut-Inductives |                                               ^
-        / Globals |   Constants    | --- serialized if not cached ---┐             |
-Environ           |----------------|                                 |             |
-        \ Context |   Variables    | --------- serialized -----------|         Coq Plugin
-                  |  Rel Bindings  |                                 |             |
-                  |----------------|                                 |             |
-                  |    Subgoal     | ----- serialized if exist ------|             |
-                  └----------------┘                                 |        -----------
-                                                                     
+                  ┌────────────────┐
+                  │    Command     │
+                  │    Tactic      │ ---- serialized (Command)-------┐
+                  ├────────────────┤                                 │               ─────┬──────
+                  │ Mut-Inductives │                                 │                    |
+        / Globals │   Constants    │ --- serialized if not cached ---┤                    |
+Environ           ├────────────────┤                                 |                    |
+        \ Context │   Variables    │ --------- serialized -----------|                Coq Plugin
+                  │  Rel Bindings  │                                 |                    |
+                  ├────────────────┤                                 |                    |
+                  │    Subgoal     │ ----- serialized (Goal)   ------|                    |
+                  └────────────────┘   only when running a tactic    |               ─────┼──────
+                                                                     |                    |
+                  ┌────────────────┐ ┌────────┐                <JSON string>              |
+                  |   Constants    | | Cached |             posted to the server          |
+                  | Mut-Inductives | └────┬───┘                 through curl              |
+                  |   Variables    |      |                           |                 Python
+                  ├────────────────┤ <─────── de-serialize────────────┘                 Backend
+                  |      Goal      |
+                  ├────────────────┤
+                  |    Command     |
+                  └────────────────┘
 ```
