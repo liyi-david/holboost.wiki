@@ -28,4 +28,17 @@ Let us jump to `<holboost>/coq-plugin`, where
 
 ### ocaml source files in coq-plugin
 
-- 
+The coq-plugin is responsible for the following major goals.
+
+1. Extending the syntax of Gallina in `src/holboost.ml4`
+2. (De-)Serializing the Coq environments (including global constants and local contexts, structures of terms, etc.) and our own tasks (what do we need Holboost to do). They are implemented in `src/json*.ml`.
+3. Implementing new tactics, either Holboost-backend-based or ocaml-only, in `src/hbtactics.ml`.
+4. Auxiliary functions.
+
+    - `debug.ml` implements debugging functions and pretty-printing functions
+    - `hbcommon.ml` implements commonly-used functions (currently only str containing checker function)
+    - `hbprofile.ml` profiling library
+    - `hbsync.ml` handles communication with server
+    - `declbuf.ml` stores a map between identifiers and there corresponding constant/mutind declarations. This is a small trick that encapsulates some ugly implementation in (de-)serialization.
+
+## kernel
