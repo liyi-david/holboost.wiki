@@ -5,7 +5,7 @@ On the Coq side, all JSON-related functions are put in `<holboost>/coq-plugin/sr
 ## Term
 
 ```
-var Term = []
+var Term = [ Sort, Cast, Const, Case, Evar, Var, Rel, Apply, Prod, LetIn, Lambda, Construct, Ind ]
 ```
 
 ## Task
