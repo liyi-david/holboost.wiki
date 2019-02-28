@@ -49,7 +49,7 @@ var Cast = {
 ### Const
 
 Constant is a large scope in Coq. Generally, any definition with a body provided (for example, `Definition`,
-`Theorem` and `Lemma` terminated not by `Admin`, `Fixpoint`, `Goal`) or a global-level declaration (`Parameter`, `Variable` outside Sections) are captured as constants. When an identifier refers to such a definition, it is interpreted as a `Const`.
+`Theorem` and `Lemma` terminated not by `Admin`, `Fixpoint`, `Goal`) or a global-level declaration (`Parameter`, `Variable` outside Sections) are captured as constants. When an identifier refers to such a definition, it is interpreted to a `Const`.
 
 Examples of Const in Coq: `Nat.even`.
 
@@ -66,7 +66,7 @@ var Const = {
 
 ### Var
 
-Identifiers refer to local variables are interpreted as `Var`. For example,
+Identifiers refer to local variables are interpreted to `Var`. For example,
 
 ```
 Coq < Section A.
@@ -120,10 +120,19 @@ var Apply = {
 
 ### Prod
 
-`Prod` creates a local binding by a declaration. There are two notations in Coq that are interpreted as `Prod`:
+`Prod` creates a local binding by a declaration. There are two notations in Coq that are interpreted to `Prod`:
 
 - A named (or unnamed) binding `forall <arg_name, optional> : <arg_type>, <body>`, and
 - An unnamed arrow binding `<arg_type> -> <body>`. For example, `A -> B` is a shortcut of `forall _ : A, B`.
+
+A bound variable inside `Prop` (or `LetIn`, `Lambda`) are denoted by relational variable `Rel`. For example,
+
+```
+Coq > Check (forall a : nat, a >= 0).
+                             ~~ Rel(0)
+             ~~~~~~~~~~~~~~~~~~~~~~~
+             Prod
+```
 
 ```js
 var Prod = {
@@ -135,6 +144,59 @@ var Prod = {
 
 ### LetIn
 
+`LetIn` creates a local binding with both type and value. It is quite similar to the `let` expression in OCaml. Except for using `:=` to unpack the values instead of `=`. For example,
+
+```
+Coq > Check (let (a, b) := (1, 2) in a).
+```
+
+```js
+var LetIn = {
+    arg_name : [ string, null ],
+    arg_type : Term,
+    arg_body : Term,
+    body     : Term
+}
+```
 ### Lambda
+
+var Lambda = {
+    arg_name : [ string, null ],
+    arg_type : Term,
+    body     : Term
+}
+
+### Ind
+
+An `Ind` is an inductively declared sort (e.g. Set, Prop or Type). As  mutual-inductive is supported in Coq, each `Ind` belongs to a `MutInd`. A well-known example is the [tree-forest](https://coq.inria.fr/refman/user-extensions/proof-schemes.html):
+
+```
+Inductive tree : Set := node : A -> forest -> tree
+with forest : Set :=
+    leaf : B -> forest
+  | cons : tree -> forest -> forest.
+```
+
+In this case both `tree` and `forest` belongs to the mutual-inductive `tree`. There indexes are `0` and `1`.
+
+```js
+var Ind = {
+   mutind_name       : string,
+   ind_index         : int,
+   univ_inst         : Universe
+}
+```
+
+### Construct
+A `Construct` is a constructor of a mut-inductive declaration. 
+
+```js
+var Construct = {
+   mutind_name       : string,
+   ind_index         : int,
+   constructor_index : int,
+   univ_inst         : Universe
+}
+```
 
 ## Task
